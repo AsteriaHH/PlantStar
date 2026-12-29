@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
-<title>种星 PlantStar · 物料库存</title>
+<title>种星 Stelseed · 物料库存</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#242430;--gray:#717484;--low:#8a8c9c;--line:#e9e9f0;--purple:#7351ec;--dark:#6240d7;--tint:#f1edff;--side:clamp(206px,16.8vw,246px);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink);background:#fff;font-size:100%;font-synthesis:weight;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 body{margin:0}
@@ -368,7 +368,7 @@ details[open] summary .ic{transform:rotate(180deg)}
 @media(max-width:385px){.stat>span svg{display:none}.stat{padding-left:5px;padding-right:5px}.sourceRow.compact{display:block}.compact .linkTools{justify-content:flex-start}}
 
 </style></head><body>
-<div id="app"><div class="loading">种星 PlantStar</div></div><div id="veil"></div>
+<div id="app"><div class="loading">种星 Stelseed</div></div><div id="veil"></div>
 <dialog id="modal" aria-labelledby="mt"></dialog>
 <dialog id="lightbox" aria-label="图片预览"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -841,7 +841,7 @@ const iconCat=(c)=>c?.pic?`<img class="catCover" src="${E(c.pic)}" alt="">`:`<i 
 function sidebar(){
  const categories=[...memory.categories];if(countCat(unset))categories.push({id:'no-cat',name:unset});
  return `<aside>
- <button class="brand" data-a="items" aria-label="种星 PlantStar 首页">${logo}<span><strong>种星</strong><small>PlantStar</small></span></button>
+ <button class="brand" data-a="items" aria-label="种星 Stelseed 首页">${logo}<span><strong>种星</strong><small>Stelseed</small></span></button>
  <nav>${Object.entries(sections).map(([k,[name,icon]])=>Btn(k,icon,name,'navbtn '+(state.section===k&&!state.cat?'active':''))).join('')}</nav>
  <div class="part"><span>我的品类</span>${tool('addcat','Plus','新建品类')}</div>
  <div class="quick">${categories.map(c=>`<button class="navbtn quickcat ${state.cat===c.id?'active':''}" data-a="quick" data-id="${E(c.id)}">${iconCat(c)}<span>${E(c.name)}</span><small>${countCat(c.name)}</small></button>`).join('')||`<span class="quiet">暂无品类</span>`}</div>
@@ -863,7 +863,7 @@ function summary(){
 }
 function render(){
  document.body.classList.remove('menu');
- const k=state.section,title=sections[k][0];document.title=title+' · 种星 PlantStar';
+ const k=state.section,title=sections[k][0];document.title=title+' · 种星 Stelseed';
  if(state.cat&&!catName(state.cat))state.cat='';
  const itemActions=Btn('addcat','Plus','新建品类','outline secondaryAdd')+Btn('additem','Plus','添加物料','primary');
  root.innerHTML=`${sidebar()}<main><div class="content">
