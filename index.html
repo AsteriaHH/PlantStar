@@ -2,8 +2,8 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex,nofollow,nosnippet,noimageindex">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
-<title>种星 Stelseed · 工作台</title>
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.gstatic.com/firebasejs/ https://*.firebasedatabase.app https://*.firebaseio.com; frame-src 'self' blob:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com; form-action 'none'; base-uri 'none'">
+<title>Stelseed</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#242430;--gray:#717484;--low:#8a8c9c;--line:#e9e9f0;--purple:#7351ec;--dark:#6240d7;--tint:#f1edff;--side:clamp(206px,16.8vw,246px);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink);background:#fff;font-size:100%;font-synthesis:weight;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 body{margin:0}
@@ -758,8 +758,94 @@ details[open] summary .ic{transform:rotate(180deg)}
  .bookRDMetrics .bookMetric>span{font-size:.78rem}
  .bookRDMetrics .bookMetric{padding:0 4px}
 }
+
+.gatePage{
+  margin:0;display:grid;place-items:center;
+  min-height:100vh;min-height:100svh;
+  padding:max(30px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(30px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
+  background:radial-gradient(ellipse at 49% 36%,#eeebff 0,transparent 55%),#fafafd;
+}
+.gateCard{
+  width:min(100%,420px);min-width:0;
+  padding:42px 38px 26px;background:#fff;
+  border:1px solid #e7e5f1;border-radius:22px;
+  box-shadow:0 18px 56px #3924680a,0 2px 6px #39246804;
+}
+.gateBrand{
+  display:flex;gap:10px;align-items:center;justify-content:center;
+  margin:0 0 32px;font-size:1.75rem;font-weight:680;color:#1b1924;letter-spacing:-.032em;
+}
+.gateBrand .logo{width:53px;height:auto;color:inherit}
+.gateCard h2{font-size:1.18rem;font-weight:620;letter-spacing:0}
+.gateHint{font-size:.9rem;line-height:1.65;color:#666479;margin:7px 0 19px}
+#gateForm,.gateField{display:grid;grid-template-columns:minmax(0,1fr)}
+#gateForm{gap:18px}
+.gateField{gap:7px}
+.gateField label{font-size:.9rem;font-weight:550;color:#424054}
+.gateField input{min-height:48px;font-size:1rem;padding:11px 14px;border-radius:11px}
+.gateField input::placeholder{color:#89889a;font-size:.94rem}
+.gateSecret{position:relative}
+.gateSecret input{padding-right:49px}
+.gateSecret button{
+  position:absolute;top:50%;right:3px;transform:translateY(-50%);
+  width:42px;height:42px;border-radius:9px;color:#78758b;
+}
+.gateSecret button:hover{color:var(--dark)}
+.gateRemember{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:0 10px;margin-block:-6px -8px;
+}
+.gateRemember label{
+  display:flex;align-items:center;gap:8px;min-height:34px;cursor:pointer;
+  color:#424054;font-size:.875rem;
+}
+.gateRemember input{
+  flex:none;width:16px;height:16px;min-height:0;margin:0;padding:0;
+  cursor:pointer;accent-color:var(--purple);
+}
+.gateRemember input:focus-visible{outline:2px solid #ae99ff;outline-offset:3px}
+.gateRemember small{font-size:.775rem;color:#747286}
+.gateNotice{
+  padding:10px 13px;overflow-wrap:anywhere;line-height:1.6;
+  background:#f4f1ff;color:#51418b;border-radius:10px;font-size:.875rem;
+}
+.gateNotice.isError{color:#a33046;background:#fff1f4}
+.gateSubmit.primary{width:100%;min-height:48px;font-size:1rem;border-radius:11px;margin-top:5px}
+.gateSubmit:disabled{opacity:.72}
+.gateFoot{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 14px;margin-top:-7px}
+.gateFoot button,.gateResend{min-height:40px;font-size:.875rem;color:var(--dark)}
+.gateFoot button+button{margin-left:auto;color:#666479}
+.gateResend{margin:-11px 0 -7px}
+.gateFoot button:hover,.gateResend:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:480px){
+  .gatePage{grid-template-columns:minmax(0,1fr)}
+  .gateCard{padding:32px clamp(18px,6vw,28px) 19px;border-radius:19px}
+  .gateBrand{margin-bottom:27px}
+  .gateRemember{flex-direction:column;align-items:flex-start}
+  .gateRemember small{padding-left:24px}
+}
+@media(max-height:530px){
+  .gatePage{padding-block:16px}
+  .gateCard{padding-block:21px 13px}
+  .gateBrand{margin-bottom:16px}
+  #gateForm{gap:13px}
+}
+
+.cloudBar{display:flex;align-items:center;justify-content:flex-end;gap:18px;flex-wrap:wrap;font-size:.88rem;margin-bottom:18px;min-height:30px;color:var(--gray)}
+.cloudBar small{font-size:.845rem;max-width:30ch;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.cloudBar .link{font-size:.88rem;gap:5px;min-height:32px}
+.cloudBar .link svg{width:15px}
+#cloudState{display:inline-flex;align-items:center;gap:8px;margin-right:auto;font-size:.875rem;color:#227362}
+#cloudState:before{content:'';width:7px;height:7px;border-radius:50%;background:#30a58a}
+.offline #cloudState{color:#b52a2e}
+.offline #cloudState:before{background:#c85d44}
+.cloudChange{font-size:.9rem;background:#fff2da;color:#8d460c;line-height:1.55;margin-bottom:14px;padding:12px;border-radius:8px}
+@media(max-width:680px){.cloudBar{gap:8px 14px;margin:0 0 12px}.cloudBar small{display:none}.cloudBar .link{font-size:.835rem}.cloudBar .link svg{width:13px}}
+body:has(.gatePage) #toast{display:none}
+.gatePage{margin:0!important;padding-left:18px!important;padding-right:18px!important;width:100%!important}
+
 </style></head><body>
-<div id="app"><div class="loading">种星 Stelseed</div></div><div id="veil"></div>
+<div id="app"><div class="loading">Stelseed</div></div><div id="veil"></div>
 <dialog id="modal" aria-labelledby="mt"></dialog>
 <dialog id="lightbox" aria-label="图片预览"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1353,13 +1439,16 @@ function importRows(source,text,actor){
 }
 
 ;
+const onlineBook=typeof cloudEnter==='function';
+let accountScope='';
+const prefName=k=>'plantstar-ui-'+(onlineBook&&k==='actor'?'cloud-'+accountScope+'-':'')+k;
 const prefs={
- get(k,f=''){try{return localStorage.getItem('plantstar-ui-'+k)||f}catch{return f}},
- set(k,v){try{localStorage.setItem('plantstar-ui-'+k,v)}catch{}}
+ get(k,f=''){try{return localStorage.getItem(prefName(k))||f}catch{return f}},
+ set(k,v){try{localStorage.setItem(prefName(k),v)}catch{}}
 };
-const teamKey=new URLSearchParams(location.hash.slice(1)).get('key');
-const team=/^https?:$/.test(location.protocol)&&!!(teamKey||location.port==='8628'||document.querySelector('meta[name="plantstar-lan"]'));
-const hosted=!!document.querySelector('meta[name="plantstar-cloud"]');
+const teamKey=onlineBook?null:new URLSearchParams(location.hash.slice(1)).get('key');
+const team=!onlineBook&&/^https?:$/.test(location.protocol)&&!!(teamKey||location.port==='8628'||document.querySelector('meta[name="plantstar-lan"]'));
+const hosted=onlineBook||!!document.querySelector('meta[name="plantstar-cloud"]');
 const connected=team||hosted;
 let token=teamKey;
 if(team){try{if(token)sessionStorage.setItem('ps-lan',token);else token=sessionStorage.getItem('ps-lan')}catch{}}
@@ -1410,6 +1499,10 @@ function localStore(data){
  })
 }
 async function access(data){
+ if(onlineBook){
+   if(!cloudSession||!cloudSession.transport||!ready)throw Error('请重新登录');
+   return cloudSession.transport.access(data);
+ }
  if(connected)return remote(data);
  if(storeDb)return localStore(data);
  const packet=JSON.parse(localStorage.getItem(baseKey)||'{"rev":0,"db":null}');
@@ -1434,6 +1527,7 @@ async function persist(next){
  try{
    const checked=Ledger.check(next);
    const result=await access({rev:revision,db:checked});
+   if(onlineBook&&!ready)throw Error('登录已失效，请重新登录');
    memory=checked;revision=result.rev;
  }catch(e){if(e.name==='QuotaExceededError')throw Error('存储空间不足，请先备份账本或压缩图片');throw e}
  finally{busy=false;document.body.classList.remove('saving')}
@@ -1474,6 +1568,7 @@ function sidebar(){
  <div class="part"><span>我的品类</span>${tool('addcat','Plus','新建品类')}</div>
  <div class="quick">${categories.map(c=>`<button class="navbtn quickcat ${state.cat===c.id?'active':''}" data-a="quick" data-id="${E(c.id)}">${iconCat(c)}<span>${E(c.name)}</span><small>${countCat(c.name)}</small></button>`).join('')||`<span class="quiet">暂无品类</span>`}</div>
  <div class="sideEnd">${Btn('data','Database','数据管理','navbtn')}${Btn('help','CircleHelp','使用帮助','navbtn')}
+ ${onlineBook?Btn('signoff','Lock','退出登录','navbtn'):''}
  <button class="profile" data-a="profile" title="修改经办人">
  <span class="face">${E(Array.from(actor)[0])}</span><span class="username"><b>${E(actor)}</b><small>${I(connected?'Users':'Monitor',14)}${backend}</small></span>${I('Settings',17)}</button></div>
  </aside>`;
@@ -1702,6 +1797,7 @@ function sayError(e){
  else message(m,true)
 }
 function pop(title,content,ok,onConfirm,opts={}){
+ if(typeof cloudEnter==='function'&&!ready)return;
  closeMenu();modal.className=opts.wide?'wide':'';
  modal.innerHTML=`<form id="popup"><div class="modalTop"><h2 id="mt">${E(title)}</h2>${tool('close','X','关闭')}</div><div class="inner">${content}</div><div id="err" role="alert" hidden></div>
  ${ok?`<div class="bar">${opts.left||''}${Btn('close','','取消','outline')}<button class="primary ${opts.danger?'danger':''}" type="submit">${E(ok)}</button></div>`:''}</form>`;
@@ -1939,6 +2035,7 @@ function materialTabs(){
  return `<div class="wsTabs">${materialsViews.map(k=>Btn(k,'',k==='items'?'全部物料':sections[k][0],state.section===k?'isCurrent':'')).join('')}</div>`
 }
 function render(){
+ if(onlineBook&&!ready)return;
  document.body.classList.remove('menu');
  const k=state.section,mat=materialsViews.includes(k),title=sections[k][0];
  document.title=title+' · 种星 Stelseed';
@@ -1948,6 +2045,7 @@ function render(){
  const nav=`<div class="wsTop"><button class="wsBack" data-a="home" type="button">${I('LayoutGrid',17)}工作台</button><span class="wsCrumb">/　${mat?'物料管理':title}</span>
  <button type="button" class="wsTopAlert ${alerts?'isLow':''}" data-a="warning">${I('Bell',16)}库存预警 <b>${alerts}</b></button></div>`;
  root.innerHTML=`${sidebar()}<main><div class="content wsContent wsView-${k}">
+ ${onlineBook?cloudBar():''}
  ${k==='home'?'':nav}
  <header>${tool('menu','Menu','打开菜单','','burger')}<h1>${mat?'物料管理':title}</h1>${k==='home'?'<span class="wsMobileName">种星 Stelseed</span>':''}<span class="headActions">${sectionActions(k)}</span></header>
  ${view}</div></main>`;
@@ -2551,6 +2649,512 @@ function booksAction(a,id){return bookUI.action(a,id)}
 
 
 ;
+// The cloud service verifies identity and membership before opening the workspace.
+function showGate(message=''){
+  document.title='Stelseed · 登录';
+  document.body.classList.remove('menu','offline');
+  for(const selector of ['#modal','#lightbox']){
+    const dialog=$(selector);
+    if(dialog?.open)dialog.close();
+    if(dialog)dialog.innerHTML='';
+  }
+  const toast=$('#toast');
+  if(toast){toast.className='';toast.textContent=''}
+  const brand=`<h1 class="gateBrand">${logo}<span>Stelseed</span></h1>`;
+  if(location.protocol!=='https:'){
+    root.innerHTML=`<main class="gatePage"><div class="gateCard">${brand}<p class="gateNotice isError" role="alert">请使用 HTTPS 网址打开登录页。</p></div></main>`;
+    return;
+  }
+  const eye=shown=>`<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12s3.4-7 10-7 10 7 10 7-3.4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>${shown?'<path d="M3 3l18 18"/>':''}</svg>`;
+  const secret=`
+    <div class="gateField">
+      <label for="gatePassword">密码</label>
+      <div class="gateSecret"><input id="gatePassword" name="gatePassword" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+        <button type="button" data-peek="gatePassword" aria-label="显示密码" aria-controls="gatePassword">${eye(false)}</button>
+      </div>
+    </div>
+    <div class="gateRemember">
+      <label><input id="gateRemember" type="checkbox" autocomplete="off" aria-describedby="gateRememberTip">在此设备保持登录</label>
+      <small id="gateRememberTip">仅在自己的常用设备上勾选</small>
+    </div>`;
+  function draw(mode,email='',notice=''){
+    const login=mode==='login',register=mode==='register';
+    const submit=login?'登录':register?'发送密码设置邮件':'发送重置邮件';
+    root.innerHTML=`<main class="gatePage">
+      <div class="gateCard">
+        ${brand}
+        ${login?'':register?'<h2>首次设置密码</h2><p class="gateHint">输入已获授权的邮箱。首次设置也会收到「重置密码」邮件，点开链接设置密码后，再回到这里登录。</p>':'<h2>忘记密码</h2><p class="gateHint">输入登录邮箱，通过邮件中的链接重设密码。</p>'}
+        <form id="gateForm" method="post" aria-label="${submit}">
+          <div class="gateField">
+            <label for="gateEmail">邮箱</label>
+            <input type="email" id="gateEmail" name="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="请输入邮箱" value="${E(email)}" required maxlength="254">
+          </div>
+          ${login?secret:''}
+          <p class="gateNotice" role="status" aria-live="polite" ${notice?'':'hidden'}>${E(notice)}</p>
+          <button type="submit" class="primary gateSubmit">${submit}</button>
+          <button type="submit" class="gateResend" value="resend" hidden>重新发送验证邮件</button>
+          <div class="gateFoot">${login?'<button type="button" data-mode="register">首次设置密码</button><button type="button" data-mode="reset">忘记密码</button>':'<button type="button" data-mode="login">返回登录</button>'}</div>
+        </form>
+      </div>
+    </main>`;
+    const form=$('#gateForm'),mail=$('#gateEmail'),pass=$('#gatePassword');
+    const status=form.querySelector('.gateNotice'),resend=form.querySelector('.gateResend');
+    let pending=false;
+    function feedback(text,warning=false){
+      status.classList.toggle('isError',warning);
+      status.textContent=text;
+      status.hidden=!text;
+    }
+    form.addEventListener('click',e=>{
+      const button=e.target.closest('button');
+      if(!button||pending)return;
+      if(button.dataset.mode){
+        draw(button.dataset.mode,mail.value.trim());
+        const target=$('#gateEmail').value&&$('#gatePassword')||$('#gateEmail');
+        target.focus();
+      }else if(button.dataset.peek){
+        const field=form.elements.namedItem(button.dataset.peek);
+        const visible=field.type==='password';
+        field.type=visible?'text':'password';
+        button.setAttribute('aria-label',(visible?'隐藏':'显示')+field.labels[0].textContent);
+        button.innerHTML=eye(visible);
+      }
+    });
+    mail.addEventListener('input',()=>{resend.hidden=true;feedback('')});
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(pending||!form.isConnected)return;
+      const action=e.submitter===resend?'resend':mode;
+      const user=mail.value.trim(),password=pass?.value||'';
+      const remember=action==='login'&&$('#gateRemember')?.checked===true;
+      if(!user||((action==='login'||action==='resend')&&!password))return;
+      if(pass&&pass.type==='text'){
+        pass.type='password';
+        const peek=form.querySelector('[data-peek]');
+        peek.setAttribute('aria-label','显示密码');
+        peek.innerHTML=eye(false);
+      }
+      const button=e.submitter||form.querySelector('.gateSubmit'),caption=button.textContent;
+      const lock=value=>{
+        pending=value;
+        form.setAttribute('aria-busy',String(value));
+        for(const element of form.elements)element.disabled=value;
+        button.textContent=value?(action==='login'?'正在登录…':'正在发送…'):caption;
+      };
+      feedback('');lock(true);
+      try{
+        const reply=await cloudEnter(action,user,password,remember);
+        if(typeof reply==='string'&&form.isConnected)draw('login',user,reply);
+      }catch(err){
+        if(!form.isConnected)return;
+        lock(false);
+        resend.hidden=err?.code!=='unverified'||!pass;
+        feedback(err?.message||'连接失败，请稍后再试。',true);
+      }
+    });
+  }
+  draw('login','',message);
+}
+
+;
+// Construct one transport per authenticated session. No ledger or credentials are
+// written to browser storage. The SDK's own realtime listener keeps the CAS
+// transaction warm (its updater can otherwise start with an empty local cache).
+function createBookTransport({sdk,db,uid,onChange=()=>{},onStatus=()=>{}}){
+ if(!uid||typeof uid!=='string')throw Error('请先登录');
+ const book=sdk.ref(db,'/book'),connection=sdk.ref(db,'.info/connected');
+ const limit=8*1024*1024,encoder=new TextEncoder();
+ const invalid='云端账本格式异常，已停止写入，请先核对备份。';
+ const denied='账号没有此账本的访问权限，请使用已验证的授权邮箱登录。';
+ const offline='当前离线，无法保存，请联网后刷新账本。';
+ const conflict='账本已在别处更新。本次改动未保存，请关闭窗口刷新账本，核对后再操作。';
+ const uncertain='保存结果尚未确认，请恢复连接后核对账本，避免重复操作。';
+ const closed='本次登录已结束，请重新登录。';
+ let started=false,watching=false,disposed=false,problem='',online=false,everOnline=false;
+ let latest=null,delivered=-1,saving=false,interrupt=null,epoch=0;
+ const listeners=[],waiting=new Set();
+ const disconnected=()=>!online || globalThis.navigator?.onLine===false;
+ function notify(){
+   for(const check of [...waiting])check();
+ }
+ function fail(code,message){
+   if(disposed||problem)return;
+   problem=message;
+   latest=null;
+   notify();
+   interrupt?.(message);
+   for(const unsubscribe of listeners.splice(0))unsubscribe();
+   onStatus(code,message)
+ }
+ function failure(error){
+   if(/permission[_ -]?denied|unauthorized/i.test(String(error?.code)+' '+String(error?.message))){
+     fail('denied',denied);
+     return Error(denied)
+   }
+   return Error(disposed?closed:problem||'云端连接异常，请重新登录后核对账本。')
+ }
+ function unpack(row){
+   if(row===null)return {rev:0,db:null};
+   if(!row||!Number.isSafeInteger(row.rev)||row.rev<=0||typeof row.payload!=='string'||
+      encoder.encode(row.payload).byteLength>limit||!Number.isSafeInteger(row.at)||
+      typeof row.by!=='string'||!row.by)throw Error(invalid);
+   const value=JSON.parse(row.payload);
+   if(!value||typeof value!=='object'||Array.isArray(value))throw Error(invalid);
+   return {rev:row.rev,db:value}
+ }
+ function announce(){
+   if(!watching||!online||!latest||latest.rev<=delivered)return;
+   delivered=latest.rev;
+   onChange(latest)
+ }
+ function received(snap){
+   if(disposed||problem)return;
+   let packet;
+   try{packet=unpack(snap.val())}catch{return fail('error',invalid)}
+   if(latest&&packet.rev<latest.rev)return fail('error',invalid);
+   if(latest&&packet.rev===latest.rev)return;
+   latest=packet;
+   notify();
+   announce()
+ }
+ function subscribe(){
+   if(started||disposed||problem)return;
+   started=true;
+   const canceled=error=>{const e=failure(error);fail('error',e.message)};
+   const add=(path,fn)=>{
+     const stop=sdk.onValue(path,fn,canceled);
+     if(disposed||problem)stop();else listeners.push(stop)
+   };
+   add(connection,s=>{
+     if(disposed||problem)return;
+     online=s.val()===true;
+     if(online)everOnline=true;
+     else {
+       ++epoch;
+       interrupt?.(uncertain)
+     }
+     notify();
+     if(everOnline)onStatus(online?'online':'offline',online?'':offline);
+     announce()
+   });
+   if(!disposed&&!problem)add(book,received)
+ }
+ function watch(){
+   if(disposed||problem||watching)return;
+   watching=true;
+   subscribe();
+   announce()
+ }
+ // Wait for both the first authorized snapshot and a live connection. A null
+ // /book is a new workspace, never a fallback on timeout or access denial.
+ function read(){
+   if(disposed||problem)return Promise.reject(Error(problem||closed));
+   subscribe();
+   return new Promise((resolve,reject)=>{
+     function check(){
+       const error=problem||(disposed?closed:
+         globalThis.navigator?.onLine===false||everOnline&&!online?offline:'');
+       if(!error&&(!online||!latest))return;
+       clearTimeout(timer);
+       waiting.delete(check);
+       if(error)reject(Error(error));else resolve(latest)
+     }
+     const timer=setTimeout(()=>{
+       waiting.delete(check);
+       reject(Error('未能连接云端账本，请检查网络后重新登录。'))
+     },15000);
+     waiting.add(check);
+     check()
+   })
+ }
+ async function access(data){
+   if(!data)return read();
+   if(disposed||problem)throw Error(problem||closed);
+   if(saving)throw Error('上次保存尚未确认，请稍后核对账本。');
+   if(disconnected()||!latest)throw Error(offline);
+   if(data.rev!==latest.rev||!Number.isSafeInteger(data.rev+1))throw Error(conflict);
+   const payload=JSON.stringify(data.db);
+   if(!data.db||typeof data.db!=='object'||Array.isArray(data.db)||!payload)throw Error(invalid);
+   if(encoder.encode(payload).byteLength>limit)throw Error('账本超过 8 MiB，请减小图片后再保存。');
+   const base=data.rev,version=base+1,round=epoch;
+   saving=true;
+   // An interrupted request may already have reached the server. Reject the
+   // caller, but block resubmission until the SDK settles that transaction.
+   let timer;
+   const interrupted=new Promise((_,reject)=>{
+     interrupt=message=>{clearTimeout(timer);reject(Error(message))};
+     timer=setTimeout(()=>{++epoch;interrupt?.(uncertain)},25000)
+   });
+   const transaction=(async()=>{
+     try{
+       const result=await sdk.runTransaction(book,current=>{
+         if(disposed||problem||round!==epoch||disconnected())return;
+         if((current===null?0:current?.rev)!==base)return;
+         return {rev:version,payload,by:uid,at:sdk.serverTimestamp()}
+       },{applyLocally:false});
+       if(disposed||problem)throw Error(problem||closed);
+       if(round!==epoch||disconnected())throw Error(uncertain);
+       if(!result.committed)throw Error(conflict);
+       const remote=result.snapshot.val();
+       if(remote?.rev!==version||remote.by!==uid||remote.payload!==payload)throw Error(uncertain);
+       return {rev:version}
+     }catch(e){
+       if(e?.message&&[closed,conflict,uncertain,problem].includes(e.message))throw e;
+       throw failure(e)
+     }finally{
+       clearTimeout(timer);
+       interrupt=null;
+       saving=false
+     }
+   })();
+   return Promise.race([transaction,interrupted])
+ }
+ function dispose(){
+   if(disposed)return;
+   disposed=true;
+   latest=null;
+   notify();
+   interrupt?.(closed);
+   for(const unsubscribe of listeners.splice(0))unsubscribe()
+ }
+ return {access,watch,dispose}
+}
+
+;
+// Only browser configuration goes in this bundle. Identity and access are enforced by Firebase.
+const clientConfig=Object.freeze({
+ apiKey:'AIzaSyAgar5bUmgll683Xg-_FBAtP-3SpvkeZg8',
+ authDomain:'ws-62f4ab.firebaseapp.com',
+ projectId:'ws-62f4ab',
+ appId:'1:1045955683144:web:a02404c48bc9a88016097d',
+ databaseURL:'https://ws-62f4ab-default-rtdb.asia-southeast1.firebasedatabase.app'
+});
+let authBoot,cloudSession,accountClient,leaving=false,cloudQueue=0,knownOld=false;
+const loginFailure=(text,code='')=>Object.assign(Error(text),{public:true,code});
+function readableProblem(e){
+ if(e?.public)return e;
+ const details={
+  'auth/invalid-email':'请检查邮箱格式。',
+  'auth/user-disabled':'该账号已停用。',
+  'auth/too-many-requests':'尝试次数过多，请稍后再试。',
+  'auth/user-not-found':'邮箱或密码不正确，请核对。如为首次登录，请先设置密码。',
+  'auth/wrong-password':'邮箱或密码不正确，请重新输入。',
+  'auth/invalid-credential':'邮箱或密码不正确。如为首次登录，请先设置密码。',
+  'auth/network-request-failed':'连接登录服务失败，请检查网络后重试。',
+  'auth/web-storage-unsupported':'此浏览器不支持保持登录，请取消勾选后再试。',
+  'auth/operation-not-allowed':'登录服务暂不可用，请稍后再试。',
+  'auth/user-token-expired':'登录已失效，请重新登录。'
+ };
+ return loginFailure(details[e?.code]||'无法连接登录服务，请检查网络并刷新页面。')
+}
+async function connectAccount(){
+ if(accountClient)return accountClient;
+ if(authBoot)return authBoot;
+ authBoot=(async()=>{
+   const base='https://www.gstatic.com/firebasejs/13.5.1/';
+   const [core,identity,sdk]=await Promise.all(['app','auth','database'].map(name=>import(base+'firebase-'+name+'.js')));
+   const app=core.initializeApp(clientConfig);
+   const auth=identity.initializeAuth(app,{persistence:[identity.indexedDBLocalPersistence,identity.browserLocalPersistence,identity.inMemoryPersistence]});
+   auth.languageCode='zh-CN';
+   await auth.authStateReady();
+   accountClient={auth,app,identity,sdk};
+   return accountClient
+ })();
+ try{return await authBoot}finally{authBoot=null}
+}
+function clearWorkspace(){
+ ready=false;
+ const current=cloudSession;
+ cloudSession=null;
+ current?.stop?.();
+ current?.transport?.dispose();
+ if(current?.db)current.sdk.goOffline(current.db);
+ memory=Ledger.empty();revision=0;actor='';accountScope='';cloudQueue=0;
+ document.title='Stelseed';
+ document.body.classList.remove('menu','offline','saving');
+ root.replaceChildren();
+ for(const box of [$('#modal'),$('#lightbox')]){if(box.open)box.close();box.replaceChildren()}
+ $('#toast').replaceChildren();
+}
+async function cloudLogout(reason=''){
+ if(leaving)return;
+ leaving=true;clearWorkspace();
+ try{
+  if(accountClient)await accountClient.identity.signOut(accountClient.auth);
+  if(reason)try{sessionStorage.setItem('stelseed-login-info',reason)}catch{}
+  location.reload()
+ }catch{
+  root.innerHTML='<main class="gatePage"><div class="gateCard">无法确认退出成功。请在离开设备前清除此网站的登录状态。</div></main>'
+ }
+}
+function cloudBar(){
+ const who=cloudSession?.user.email||'';
+ const redacted=who.replace(/^(.{1,2})[^@]*@(.+)$/,'$1•••@$2');
+ const online=!document.body.classList.contains('offline');
+ return `<div class="cloudBar" aria-label="当前登录">
+ <span id="cloudState" role="status">${online?'实时同步':'连接中断'}</span>
+ ${knownOld&&revision===0?Btn('olddata','','迁入旧数据','link'):''}
+ <small>${E(redacted)}</small>${Btn('signoff','Lock','退出登录','link')}</div>`
+}
+function signalCloud(change){
+ if(!ready||leaving||change.rev<=revision)return;
+ cloudQueue=Math.max(cloudQueue,change.rev);
+ if(modal.open||$('#lightbox').open){
+   const area=$('#popup .inner');
+   if(area&&!area.querySelector('.cloudChange'))area.insertAdjacentHTML('afterbegin','<p class="cloudChange">伙伴更新了账本，请关闭窗口核对后再操作。当前输入还未保存。</p>');
+   return
+ }
+ if(!busy&&!document.hidden)drainChanges()
+}
+async function drainChanges(){
+ if(!ready||!cloudSession||busy||modal.open||$('#lightbox').open||document.hidden||leaving||polling||cloudQueue<=revision)return;
+ await update();
+ if(revision>=cloudQueue)cloudQueue=0
+}
+async function openAccount(user,client){
+ if(!user.emailVerified)throw loginFailure('请先打开邮件中的验证链接，再回来登录。','unverified');
+ const {sdk,app,identity,auth}=client;
+ const db=sdk.getDatabase(app);
+ sdk.goOnline(db);
+ const session={user,db,sdk};
+ cloudSession=session;
+ const onStatus=(status,info)=>{
+  if(cloudSession!==session||!ready)return;
+  if(status==='denied'||status==='error'){void cloudLogout(info);return}
+  const offline=status==='offline';
+  document.body.classList.toggle('offline',offline);
+  const stateTag=$('#cloudState');
+  if(stateTag)stateTag.textContent=offline?'连接中断':'实时同步';
+  if(offline)message('网络已断开，暂时无法保存。',true);
+  else drainChanges()
+ };
+ session.transport=createBookTransport({sdk,db,uid:user.uid,onStatus,onChange:signalCloud});
+ try{
+  const first=await session.transport.access();
+  if(auth.currentUser?.uid!==user.uid||leaving)throw Error('登录已变更，请刷新后重试。');
+  memory=first.db?Ledger.check(first.db):Ledger.empty();revision=first.rev;
+ }catch(e){
+  session.transport.dispose();sdk.goOffline(db);cloudSession=null;
+  throw loginFailure(e.message||'无法打开共享账本，请稍后重新登录。')
+ }
+ accountScope=user.uid;
+ actor=prefs.get('actor',user.email.split('@')[0].slice(0,30));
+ backend='云端共享';ready=true;
+ session.stop=identity.onAuthStateChanged(auth,next=>{
+   if(session===cloudSession&&next?.uid!==user.uid)void cloudLogout('登录状态已更改，请重新登录。')
+ });
+ session.transport.watch();
+ if(!ready)return;
+ render();
+ if(!revision)void readPrevious().then(old=>{
+  if(session===cloudSession&&ready&&hasRows(old)&&revision===0){
+   knownOld=true;
+   if(!modal.open&&state.section==='home')render()
+  }
+ }).catch(()=>{});
+}
+async function cloudEnter(mode,email,password,remember=false){
+ if(location.protocol!=='https:'||leaving||ready)throw loginFailure('请从安全网址重新打开。');
+ const mail=email.trim().toLowerCase();
+ let client;
+ try{
+  client=await connectAccount();
+  if(leaving||ready||cloudSession)return;
+  const {auth,identity}=client;
+  if(mode==='register'||mode==='reset'){
+   await identity.sendPasswordResetEmail(auth,mail);
+   return '如果此邮箱已获授权，将收到设置密码的邮件。请查看收件箱和垃圾邮件，设置后返回登录。'
+  }
+  if(mode!=='login'&&mode!=='resend')throw loginFailure('请选择登录方式。');
+  if(remember&&mode==='login'){
+   try{await identity.setPersistence(auth,identity.indexedDBLocalPersistence)}
+   catch{await identity.setPersistence(auth,identity.browserLocalPersistence)}
+  }else await identity.setPersistence(auth,identity.inMemoryPersistence);
+  const {user}=await identity.signInWithEmailAndPassword(auth,mail,password);
+  if(mode==='resend'){
+    if(!user.emailVerified)await identity.sendEmailVerification(user);
+    await identity.signOut(auth);
+    return user.emailVerified?'已通过验证，请重新登录。':'已发送验证邮件。打开邮件中的链接完成验证后，请重新登录。'
+  }
+  await openAccount(user,client)
+ }catch(e){
+   if(client&&!ready)await client.identity.signOut(client.auth).catch(()=>{});
+   throw readableProblem(e)
+ }
+}
+async function cloudStart(){
+ let banner='';
+ try{banner=sessionStorage.getItem('stelseed-login-info')||'';sessionStorage.removeItem('stelseed-login-info')}catch{}
+ if(location.protocol!=='https:')return showGate();
+ window.addEventListener('pagehide',event=>{if(event.persisted)document.body.style.visibility='hidden'});
+ window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
+ window.addEventListener('focus',()=>update());
+ document.addEventListener('visibilitychange',()=>update());
+ for(const node of [modal,$('#lightbox')])node.addEventListener('close',drainChanges);
+ setInterval(()=>drainChanges(),1500);
+ let client;
+ const gateTimer=setTimeout(()=>{if(!ready&&!leaving)showGate(banner)},1600);
+ try{
+   client=await connectAccount();
+   clearTimeout(gateTimer);
+   const user=client.auth.currentUser;
+   if(user){
+    await user.getIdToken(true);
+    await openAccount(user,client);
+    return
+   }
+ }catch(e){
+   if(client&&client.auth.currentUser&&e.code!=='auth/network-request-failed')await client.identity.signOut(client.auth).catch(()=>{});
+   clearTimeout(gateTimer);banner=readableProblem(e).message
+ }
+ if(!leaving&&!ready&&!$('#gateForm'))showGate(banner)
+}
+
+
+function hasRows(book){
+ return book&&['items','categories','products','entries','log'].some(k=>book[k]?.length)
+}
+// Read a previous local ledger only on this device and after cloud authorization.
+async function readPrevious(){
+ let raw=localStorage.getItem(baseKey);
+ if(raw){
+  const packet=JSON.parse(raw);
+  return packet.db?Ledger.check(packet.db):null
+ }
+ if(!globalThis.indexedDB)return null;
+ if(indexedDB.databases&&!(await indexedDB.databases()).some(db=>db.name===baseKey))return null;
+ const packet=await new Promise((resolve,reject)=>{
+  const req=indexedDB.open(baseKey);
+  req.onupgradeneeded=()=>{req.transaction.abort();resolve(null)};
+  req.onerror=()=>reject(Error('无法打开旧账本，请使用原浏览器的备份。'));
+  req.onsuccess=()=>{
+   const db=req.result;
+   try{
+     const tx=db.transaction('books','readonly');
+     const q=tx.objectStore('books').get('main');
+     q.onsuccess=()=>resolve(q.result);
+     q.onerror=()=>reject(q.error)
+   }catch(e){reject(e)}finally{db.close()}
+  }
+ });
+ return packet?.db?Ledger.check(packet.db):null
+}
+async function cloudLegacy(){
+ const old=await readPrevious(),version=revision;
+ if(!ready||leaving)return;
+ if(!hasRows(old))return pop('本机旧账本','<p class="explain">没有在当前浏览器找到旧数据。请在原先使用的浏览器、设备和网址上登录，或使用「数据管理」恢复已导出的备份。</p>');
+ const eligible=!version&&!hasRows(memory);
+ pop('本机旧账本',`<p class="explain">发现 ${old.items.length} 种物料、${old.products.length} 个SKU、${old.log.length} 条流水、${old.entries.length} 笔收支及成本记录。</p><p class="explain">${eligible?'点击「迁入共享账本」会把本机的全部记录、图片和链接复制到云端，伙伴也能看到。原数据会保留在本设备上。':'共享账本已启用，不会合并或覆盖。你可以先下载旧账本备份。'}</p>
+ <button type="button" class="outline" id="downloadOld">下载本机旧账本</button>`,eligible?'迁入共享账本':'关闭',async()=>{
+  if(!eligible)return modal.close();
+  if(revision!==version||hasRows(memory))throw Error(stale);
+  await finish(old,'已迁入共享账本',()=>{knownOld=false;navigate('home')})
+ });
+ $('#downloadOld').onclick=()=>download('Stelseed_本机旧账本_'+today()+'.json',JSON.stringify({format:'Stelseed-2',book:old,time:Date.now()}),'application/json')
+}
+
+
+;
 function download(name,text,type){
  const url=URL.createObjectURL(new Blob([text],{type}));
  const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
@@ -2565,7 +3169,8 @@ function exportTable(){
 function backup(){download('种星_库存备份_'+today()+'_'+revision+'.json', JSON.stringify({format:'Stelseed-2',time:Date.now(),book:memory}),'application/json')}
 function dataTools(){
  const action=(a,i,t,s)=>`<button class="service" data-a="${a}">${I(i,21)}<span>${t}<small>${s}</small></span>${I('ChevronRight',16)}</button>`;
- pop('数据管理',`<p class="explain">${team?'账本保存在局域网主机上，每次保存后自动同步。':hosted?'当前使用共享账本。':'数据保存在当前浏览器。清除网站数据或更换设备前，请先备份。'}</p>
+ pop('数据管理',`<p class="explain">${team?'账本保存在局域网主机上，每次保存后自动同步。':onlineBook?'两人共享账本，已保存的变动实时同步。备份文件包含全部资料，请妥善保管。':hosted?'当前使用共享账本。':'数据保存在当前浏览器。清除网站数据或更换设备前，请先备份。'}</p>
+ ${onlineBook?action('olddata','Cloud','查看本机旧账本','核对和备份原记录，共享账本为空时可迁入'):''}
  ${action('backup','DatabaseBackup','备份账本','包含物料、图片、链接、产品清单、库存流水、收支和研发记录')}
  ${action('restore','RotateCcw','恢复备份','选择种星导出的JSON文件')}
  ${action('template','FileDown','下载物料模板','用表格软件填写，保存为CSV格式')}
@@ -2600,9 +3205,12 @@ function showHelp(){
  <h3>产品管理</h3><p>每个SKU分别填写一件成品需要的材料和包装。补产时扣材料、增加成品库存。售出时扣成品和包装。若选择现做现卖，系统只补做缺少的件数。不要再为同一笔生产手工出库。</p>
  <h3>库存预警</h3><p>物料库存低于或等于预警线就会提醒，零库存显示缺货。首页可查看缺料影响的SKU并直接入库。手工盘点和手工出库只改库存，登记损耗会计入成本。</p>
  <h3>账本与研发</h3><p>采购付款计入现金支出。利润按销售及其他收入，扣除已售成品、包装、损耗、研发和其他费用计算。旧库存和CSV导入作为期初库存，不重复记采购支出。打样前可以用预留SKU登记研发费用。</p>
- <h3>两个人一起用</h3><p>${team?'现在使用的是局域网共享账本。请在可信的同一网络下使用，主机需保持运行。把启动窗口显示的伙伴链接私下发给对方即可。双方分别设置经办人昵称。':hosted?'通过网站访问权限邀请伙伴，成员分别设置经办人昵称。':'此页面保存在本机浏览器。要一起记账，请用协作包里的启动程序打开共享页面，再通过「数据管理」恢复本机备份。两个版本数据相互独立。'}</p></div>`)
+ <h3>两个人一起用</h3><p>${team?'现在使用的是局域网共享账本。请在可信的同一网络下使用，主机需保持运行。把启动窗口显示的伙伴链接私下发给对方即可。双方分别设置经办人昵称。':onlineBook?'你们各自用授权邮箱和密码登录。常用设备可保持登录，公用设备使用完毕请退出。保存后自动同步，编辑期间收到的更新会在关窗后显示。遇到冲突请先核对最新库存。旧版数据只保存在原浏览器，可在数据管理中查看和迁入。':hosted?'通过网站访问权限邀请伙伴，成员分别设置经办人昵称。':'此页面保存在本机浏览器。要一起记账，请用协作包里的启动程序打开共享页面，再通过「数据管理」恢复本机备份。两个版本数据相互独立。'}</p></div>`)
 }
 function perform(a,id=''){
+ if(onlineBook&&!ready)return;
+ if(onlineBook&&a==='signoff')return cloudLogout();
+ if(onlineBook&&a==='olddata')return cloudLegacy();
  if(a.startsWith('prod-'))return productAction(a,id);
  if(a.startsWith('book-'))return booksAction(a,id);
  const c=memory.categories.find(v=>v.id===id),x=item(id);
@@ -2677,7 +3285,7 @@ async function update(explicit=false){
  polling=true;
  try{
   const data=await access();
-  if(busy||modal.open||data.rev<revision)return;
+  if(!ready||busy||modal.open||data.rev<revision)return;
   if(data.rev!==revision){
     memory=data.db?Ledger.check(data.db):Ledger.empty();revision=data.rev;
     render();message('已同步最新记录')
@@ -2689,6 +3297,7 @@ async function update(explicit=false){
  }finally{polling=false}
 }
 async function init(){
+ if(onlineBook)return cloudStart();
  try{
    await start();render();ready=true;
    if(team&&!prefs.get('actor'))profileForm();
