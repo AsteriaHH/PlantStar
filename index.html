@@ -371,6 +371,10 @@ details[open] summary .ic{transform:rotate(180deg)}
 
 
 .wsContent{max-width:1500px}
+.deviceBar,.deviceBar>span{display:flex;align-items:center;gap:8px}
+.deviceBar{color:#686979;font-size:.865rem;line-height:1.45;min-height:32px;margin:0 0 16px;justify-content:space-between;flex-wrap:wrap}
+.deviceBar .link{font-size:inherit;min-height:32px}
+@media(max-width:680px){.deviceBar{margin-bottom:10px;font-size:.815rem}}
 .wsView-home{max-width:1280px;padding-bottom:36px}
 .wsView-home header{margin-bottom:23px}
 .wsDate{color:var(--gray);font-weight:450;font-size:.9rem;margin-right:8px}
@@ -759,6 +763,7 @@ details[open] summary .ic{transform:rotate(180deg)}
  .bookRDMetrics .bookMetric{padding:0 4px}
 }
 
+.gateLocal{display:flex;margin-top:12px;border-top:1px solid var(--line);padding-top:17px;font-size:.9rem}
 .gatePage{
   margin:0;display:grid;place-items:center;
   min-height:100vh;min-height:100svh;
@@ -1439,16 +1444,18 @@ function importRows(source,text,actor){
 }
 
 ;
-const onlineBook=typeof cloudEnter==='function';
+// On the public site, only an explicit cloud URL loads Firebase or restores a session.
+const cloudAvailable=typeof cloudEnter==='function';
+const onlineBook=cloudAvailable&&location.protocol==='https:'&&new URLSearchParams(location.search).get('mode')==='cloud';
 let accountScope='';
 const prefName=k=>'plantstar-ui-'+(onlineBook&&k==='actor'?'cloud-'+accountScope+'-':'')+k;
 const prefs={
  get(k,f=''){try{return localStorage.getItem(prefName(k))||f}catch{return f}},
  set(k,v){try{localStorage.setItem(prefName(k),v)}catch{}}
 };
-const teamKey=onlineBook?null:new URLSearchParams(location.hash.slice(1)).get('key');
-const team=!onlineBook&&/^https?:$/.test(location.protocol)&&!!(teamKey||location.port==='8628'||document.querySelector('meta[name="plantstar-lan"]'));
-const hosted=onlineBook||!!document.querySelector('meta[name="plantstar-cloud"]');
+const teamKey=cloudAvailable?null:new URLSearchParams(location.hash.slice(1)).get('key');
+const team=!cloudAvailable&&/^https?:$/.test(location.protocol)&&!!(teamKey||location.port==='8628'||document.querySelector('meta[name="plantstar-lan"]'));
+const hosted=onlineBook||!cloudAvailable&&!!document.querySelector('meta[name="plantstar-cloud"]');
 const connected=team||hosted;
 let token=teamKey;
 if(team){try{if(token)sessionStorage.setItem('ps-lan',token);else token=sessionStorage.getItem('ps-lan')}catch{}}
@@ -2034,6 +2041,12 @@ function sectionActions(k){
 function materialTabs(){
  return `<div class="wsTabs">${materialsViews.map(k=>Btn(k,'',k==='items'?'全部物料':sections[k][0],state.section===k?'isCurrent':'')).join('')}</div>`
 }
+function deviceBar(){
+ if(connected)return '';
+ const canSwitch=cloudAvailable&&location.protocol==='https:';
+ const action=canSwitch?'<a href="?mode=cloud" class="link">云端登录</a>':Btn('data','','数据管理','link');
+ return `<div class="deviceBar"><span>${I('Monitor',16)}仅存本机，不会同步</span>${action}</div>`
+}
 function render(){
  if(onlineBook&&!ready)return;
  document.body.classList.remove('menu');
@@ -2045,7 +2058,7 @@ function render(){
  const nav=`<div class="wsTop"><button class="wsBack" data-a="home" type="button">${I('LayoutGrid',17)}工作台</button><span class="wsCrumb">/　${mat?'物料管理':title}</span>
  <button type="button" class="wsTopAlert ${alerts?'isLow':''}" data-a="warning">${I('Bell',16)}库存预警 <b>${alerts}</b></button></div>`;
  root.innerHTML=`${sidebar()}<main><div class="content wsContent wsView-${k}">
- ${onlineBook?cloudBar():''}
+ ${onlineBook?cloudBar():deviceBar()}
  ${k==='home'?'':nav}
  <header>${tool('menu','Menu','打开菜单','','burger')}<h1>${mat?'物料管理':title}</h1>${k==='home'?'<span class="wsMobileName">种星 Stelseed</span>':''}<span class="headActions">${sectionActions(k)}</span></header>
  ${view}</div></main>`;
@@ -2695,6 +2708,7 @@ function showGate(message=''){
           <button type="submit" class="gateResend" value="resend" hidden>重新发送验证邮件</button>
           <div class="gateFoot">${login?'<button type="button" data-mode="register">首次设置密码</button><button type="button" data-mode="reset">忘记密码</button>':'<button type="button" data-mode="login">返回登录</button>'}</div>
         </form>
+        <a class="gateLocal link" href="?mode=local">免登录使用本机版</a>
       </div>
     </main>`;
     const form=$('#gateForm'),mail=$('#gateEmail'),pass=$('#gatePassword');
@@ -3169,13 +3183,13 @@ function exportTable(){
 function backup(){download('种星_库存备份_'+today()+'_'+revision+'.json', JSON.stringify({format:'Stelseed-2',time:Date.now(),book:memory}),'application/json')}
 function dataTools(){
  const action=(a,i,t,s)=>`<button class="service" data-a="${a}">${I(i,21)}<span>${t}<small>${s}</small></span>${I('ChevronRight',16)}</button>`;
- pop('数据管理',`<p class="explain">${team?'账本保存在局域网主机上，每次保存后自动同步。':onlineBook?'两人共享账本，已保存的变动实时同步。备份文件包含全部资料，请妥善保管。':hosted?'当前使用共享账本。':'数据保存在当前浏览器。清除网站数据或更换设备前，请先备份。'}</p>
+ pop('数据管理',`<p class="explain">${team?'账本保存在局域网主机上，每次保存后自动同步。':onlineBook?'两人共享账本，已保存的变动实时同步。备份文件包含全部资料，请妥善保管。':hosted?'当前使用共享账本。':'免登录记录只保存在当前浏览器，不会自动同步。清除数据或换设备前请备份。备份包含全部记录和图片，请妥善保管。'}</p>
  ${onlineBook?action('olddata','Cloud','查看本机旧账本','核对和备份原记录，共享账本为空时可迁入'):''}
  ${action('backup','DatabaseBackup','备份账本','包含物料、图片、链接、产品清单、库存流水、收支和研发记录')}
- ${action('restore','RotateCcw','恢复备份','选择种星导出的JSON文件')}
+ ${action('restore','RotateCcw','恢复备份','选择JSON备份，恢复会替换当前账本')}
  ${action('template','FileDown','下载物料模板','用表格软件填写，保存为CSV格式')}
  ${action('import','FileUp','批量导入物料','作为期初库存导入，自动创建新品类，不计采购支出')}
- ${action('pull','RefreshCw','刷新账本','查看其他窗口或成员的最新修改')}`)
+ ${action('pull','RefreshCw','刷新账本',connected?'查看其他窗口或成员的最新修改':'查看当前浏览器其他窗口的最新修改')}`)
 }
 $('#importfile').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
@@ -3205,7 +3219,7 @@ function showHelp(){
  <h3>产品管理</h3><p>每个SKU分别填写一件成品需要的材料和包装。补产时扣材料、增加成品库存。售出时扣成品和包装。若选择现做现卖，系统只补做缺少的件数。不要再为同一笔生产手工出库。</p>
  <h3>库存预警</h3><p>物料库存低于或等于预警线就会提醒，零库存显示缺货。首页可查看缺料影响的SKU并直接入库。手工盘点和手工出库只改库存，登记损耗会计入成本。</p>
  <h3>账本与研发</h3><p>采购付款计入现金支出。利润按销售及其他收入，扣除已售成品、包装、损耗、研发和其他费用计算。旧库存和CSV导入作为期初库存，不重复记采购支出。打样前可以用预留SKU登记研发费用。</p>
- <h3>两个人一起用</h3><p>${team?'现在使用的是局域网共享账本。请在可信的同一网络下使用，主机需保持运行。把启动窗口显示的伙伴链接私下发给对方即可。双方分别设置经办人昵称。':onlineBook?'你们各自用授权邮箱和密码登录。常用设备可保持登录，公用设备使用完毕请退出。保存后自动同步，编辑期间收到的更新会在关窗后显示。遇到冲突请先核对最新库存。旧版数据只保存在原浏览器，可在数据管理中查看和迁入。':hosted?'通过网站访问权限邀请伙伴，成员分别设置经办人昵称。':'此页面保存在本机浏览器。要一起记账，请用协作包里的启动程序打开共享页面，再通过「数据管理」恢复本机备份。两个版本数据相互独立。'}</p></div>`)
+ <h3>两个人一起用</h3><p>${team?'现在使用的是局域网共享账本。请在可信的同一网络下使用，主机需保持运行。把启动窗口显示的伙伴链接私下发给对方即可。双方分别设置经办人昵称。':onlineBook?'你们各自用授权邮箱和密码登录。常用设备可保持登录，公用设备使用完毕请退出。保存后自动同步，编辑期间收到的更新会在关窗后显示。遇到冲突请先核对最新库存。旧版数据只保存在原浏览器，可在数据管理中查看和迁入。':hosted?'通过网站访问权限邀请伙伴，成员分别设置经办人昵称。':'免登录时，记录只保存在当前浏览器。换设备或交给伙伴接着记账时，在「数据管理」中选择「备份账本」，私下传送文件，由对方选择「恢复备份」。恢复会替换整本账，不会合并。请轮流修改，避免遗漏。'}</p></div>`)
 }
 function perform(a,id=''){
  if(onlineBook&&!ready)return;
